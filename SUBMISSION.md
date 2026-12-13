@@ -14,6 +14,6 @@
 
 ## 好效果
 
-合成自测从迁移后的 `checks/installed/weekly-skill` 独立运行，覆盖正常自动选版式、长标题加横纵双图、无标题/正文/图片槽位以及缺 PPTX 输入。实际断言包括：PowerPoint 原生打开和 PDF 导出、逐页 PNG、slide→layout→master、包内关系、源对象文本/图片与讲稿保留、图号/单位/引用保留、图片零裁剪、长标题完整且估算适配、缺槽位记录和失败契约保留。人工查看正常、双图和缺槽位三页 PNG，确认图例与坐标轴完整、无双图裁切或缺槽位重叠，页脚页码可见。
+合成自测从迁移后的 `checks/installed/weekly-skill` 独立运行，覆盖正常自动选版式、长标题加横纵双图、无标题/正文/图片槽位以及缺 PPTX 输入。正式包只调用 LibreOffice/soffice 和 Poppler，不含 Windows 专用脚本；本机无 LibreOffice，三个包内适配路径均如实返回 `partial`、`render=skipped`，同时保留 PPTX、结构报告、证据和版本。结构断言覆盖 slide→layout→master、包内关系、源对象文本/图片与讲稿保留、图号/单位/引用保留、图片零裁剪、长标题完整且估算适配、缺槽位记录和失败契约保留。包外 checks 另用只读、禁用宏的 PowerPoint 对三份成品独立导出 PDF/PNG；人工查看确认图例与坐标轴完整、无双图裁切或缺槽位重叠，页脚页码可见。外部复核不改写包内 `partial` 状态。
 
-这些结果仅证明明示合成 fixture 的当前实现行为，不构成正式案例成绩。未进行平台三案例对照，未测量或声称分数、白板增益和提速比例。复杂 SmartArt、动画、OLE、批注作者、宏及所有真实字体环境仍需按输入复核；运行时的 `render_review.json` 默认等待逐页视觉确认。
+这些结果仅证明明示合成 fixture 的当前实现行为，不构成正式案例成绩。未进行平台三案例对照，未测量或声称分数、白板增益和提速比例。本机未执行 Linux LibreOffice 渲染，正式环境须以 `render_report.json` 的实际工具和返回码为准。复杂 SmartArt、动画、OLE、批注作者、宏及所有真实字体环境仍需按输入复核；运行时的 `render_review.json` 默认等待逐页视觉确认。
