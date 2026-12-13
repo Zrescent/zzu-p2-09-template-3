@@ -685,8 +685,6 @@ def _discover_render_tools() -> dict[str, str | None]:
     ]
     return {
         "soffice": _which_any(["soffice", "libreoffice"], soffice_paths),
-        "powerpoint": _which_any([], [str(Path(program_files) / "Microsoft Office" / "root" / "Office16" / "POWERPNT.EXE"), str(Path(program_files_x86) / "Microsoft Office" / "root" / "Office16" / "POWERPNT.EXE")]) if os.name == "nt" else None,
-        "powershell": _which_any(["pwsh", "powershell"], []) if os.name == "nt" else None,
         "pdftoppm": _which_any(["pdftoppm"], pdftoppm_paths),
         "pdftotext": _which_any(["pdftotext"], pdftotext_paths),
     }
@@ -968,10 +966,8 @@ def render_deck(
     tools = _discover_render_tools()
     report["tools"] = tools
     missing_tools = [name for name in ("pdftoppm", "pdftotext") if not tools.get(name)]
-    powerpoint_helper = Path(__file__).resolve().with_name("export_powerpoint.ps1")
-    can_use_powerpoint = bool(tools.get("powerpoint") and tools.get("powershell") and powerpoint_helper.is_file())
-    if not tools.get("soffice") and not can_use_powerpoint:
-        missing_tools.append("soffice_or_powerpoint")
+    if not tools.get("soffice"):
+        missing_tools.append("soffice")
     if missing_tools:
         report["status"] = "skipped"
         report["skip_reason"] = "missing_render_tools"
@@ -999,20 +995,7 @@ def render_deck(
         if pdf_path.exists():
             pdf_path.unlink()
         conversion = None
-        if can_use_powerpoint:
-            convert_argv = [
-                str(tools["powershell"]),
-                "-NoProfile",
-                "-NonInteractive",
-                "-ExecutionPolicy", "Bypass",
-                "-File", str(powerpoint_helper),
-                "-InputPptx", str(conversion_input.resolve()),
-                "-OutputPdf", str(pdf_path.resolve()),
-            ]
-            conversion = _run_command(convert_argv)
-            report["commands"]["powerpoint"] = conversion
-            report["render_engine"] = "Microsoft PowerPoint (read-only, macros disabled)"
-        if (conversion is None or conversion["timed_out"] or conversion["returncode"] != 0 or not pdf_path.is_file()) and tools.get("soffice"):
+        if tools.get("soffice"):
             convert_argv = [
                 str(tools["soffice"]),
                 "--headless",
@@ -1035,7 +1018,7 @@ def render_deck(
             report["errors"].append(
                 _issue(
                     "pdf_export_failed",
-                    "Neither the available native PowerPoint helper nor LibreOffice produced output_dir/adapted.pdf successfully.",
+                    "LibreOffice Impress did not produce output_dir/adapted.pdf successfully.",
                     timed_out=conversion["timed_out"] if conversion else None,
                     returncode=conversion["returncode"] if conversion else None,
                 )
