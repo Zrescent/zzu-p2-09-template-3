@@ -6,7 +6,7 @@
 
 - Python 3.10 或更高版本；本地实际验证为 Python 3.12.14、python-pptx 1.0.2。
 - Python 依赖：`python -m pip install -r requirements.txt`。
-- PDF 渲染二选一：Windows Microsoft PowerPoint（COM，只读且禁用自动宏），或 LibreOffice Impress（`soffice`/`libreoffice`）。
+- PDF 渲染：LibreOffice Impress（`soffice` 或 `libreoffice`），支持 Linux 的 `/usr/bin/soffice`、`/usr/bin/libreoffice` 等标准位置；运行时使用隔离的 LibreOffice 用户配置，不依赖 Windows、PowerShell、COM 或 Microsoft PowerPoint。
 - PNG 和词框检查：Poppler 的 `pdftoppm`、`pdftotext`。
 - 无渲染软件时仍生成 PPTX 和结构报告，但状态为 `partial`，不会伪造 PDF/PNG。
 
