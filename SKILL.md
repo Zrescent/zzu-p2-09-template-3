@@ -33,7 +33,7 @@ python /skills/weekly-skill/scripts/run_case.py \
 6. 图片采用 contain：清除既有裁剪，按原始像素宽高比缩入目标槽位并居中；不裁坐标轴、图例、标注。表格、原生图表、SmartArt 和 OLE 保留可编辑对象；缺少可靠几何时记录而不猜造。
 7. 从实际 layout 克隆页脚/页码占位符；仅 case 或源稿提供页脚文本时设置页脚。页码使用 PowerPoint 字段，不写死为普通文本。重复占位符合并报告。
 8. 尽早保存 `/app/output/adapted.pptx` 和首版 `result.json`。随后重开 PPTX，检查 slide→layout→master 关系、包内关系目标、对象与文本/备注保留、页数、占位符映射、图片裁剪和越界。
-9. Windows 存在 PowerPoint 时，使用 `scripts/export_powerpoint.ps1` 以只读、禁用自动宏的 COM 会话导出真实 PDF；其他环境使用隔离配置的 LibreOffice。随后用 Poppler 生成 `preview/slide-*.png`，用 `pdftotext -bbox-layout` 检查词级页面越界并生成总览图。渲染器缺一时记为 skipped/unavailable，不伪造预览，不把静态检查写成渲染通过。
+9. 使用 `soffice`/`libreoffice` 的 headless Impress PDF 导出，并通过隔离的 LibreOffice 用户配置避免复用外部会话。随后用 Poppler 生成 `preview/slide-*.png`，用 `pdftotext -bbox-layout` 检查词级页面越界并生成总览图。正式包不依赖 Windows、PowerShell、COM 或 Microsoft PowerPoint；渲染器缺一时记为 skipped/unavailable，保留可编辑 PPTX、结构报告和 `partial` 结果，不伪造预览，不把静态检查写成渲染通过。
 10. 逐页查看真实 PNG，核对长标题、双图、图例与轴、字体替换、重叠、页脚页码和母版装饰；将人工/视觉确认写入 `render_review.json`。LibreOffice 与 PowerPoint 的自动缩字和换行可能不同，交付前若存在高风险页，要求用目标 PowerPoint 环境复核。
 
 ## 输出
